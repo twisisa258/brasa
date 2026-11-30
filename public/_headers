@@ -1,0 +1,20 @@
+# JS/CSS/fontes têm hash no nome: cache de 1 ano
+/assets/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+# Imagens não têm hash: 30 dias, e revalida (se trocares uma foto, aparece sem esperar um ano)
+/assets/*.avif
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/assets/*.webp
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/
+  Cache-Control: no-cache
+/*.html
+  Cache-Control: no-cache
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
